@@ -2,7 +2,7 @@
 
 A small, free story picker for romance readers. Choose a trope (billionaire, fake dating, second chance, enemies to lovers, forbidden love, single dad, Christmas, fantasy) and how much time you have, and get matched with clean romance stories to read.
 
-**Live demo:** https://USERNAME.github.io/storyteller-story-finder/ (GitHub Pages)
+**Live demo:** https://trenddealsusa.github.io/storyteller-story-finder/ (GitHub Pages)
 
 ## What it does
 
