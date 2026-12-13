@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyteller Story Finder - Clean Romance Stories</title>
+<meta name="description" content="Find your next clean romance story: pick a trope and how much time you have, and get matched stories from Storyteller. Billionaire, fake dating, second chance, Christmas romance and more.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 40px;
+    background: #FBF6EE; color: #33231F;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .brand { font-family: Georgia, serif; letter-spacing: 2px; text-transform: uppercase; color: #6E1423; font-weight: bold; font-size: 14px; }
+  .brand span { color: #33231F; }
+  h1 { font-family: Georgia, serif; font-weight: normal; font-size: 30px; margin: 6px 0 8px; }
+  .sub { color: #6B554C; margin: 0 0 20px; }
+  label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #6B554C; margin: 14px 0 5px; }
+  select { width: 100%; padding: 10px 12px; border: 1px solid #D8C3B4; border-radius: 3px; background: #FFFDF9; font-size: 16px; color: #33231F; }
+  button { width: 100%; margin-top: 18px; padding: 12px; border: none; border-radius: 3px; background: #6E1423; color: #FDF3E7; font-size: 16px; font-weight: bold; cursor: pointer; }
+  button:hover { background: #5C101D; }
+  .card { margin-top: 18px; padding: 16px 18px; background: #FFFDF9; border: 1px solid #D8C3B4; border-top: 2px dashed #D8C3B4; position: relative; }
+  .card-head { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6B554C; }
+  .card-title { font-family: Georgia, serif; font-size: 20px; margin-top: 5px; }
+  .card-meta { color: #6B554C; font-size: 13px; margin-top: 3px; }
+  .card-blurb { margin-top: 8px; font-size: 14px; }
+  .card-link { display: inline-block; margin-top: 12px; color: #6E1423; font-weight: bold; text-decoration: none; border-bottom: 1px solid #6E1423; }
+  .stamp { position: absolute; right: 12px; bottom: 12px; transform: rotate(-6deg); border: 2px solid #C4A18E; color: #9A7261; padding: 2px 7px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; }
+  h2 { font-family: Georgia, serif; font-weight: normal; font-size: 21px; margin: 34px 0 8px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  a { color: #6E1423; }
+  footer { margin-top: 30px; font-size: 13px; color: #6B554C; border-top: 1px solid #D8C3B4; padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Storyteller <span>USA</span></div>
+  <h1>Romance Story Finder</h1>
+  <p class="sub">Clean, heart-warming romance stories with real obstacles, secrets and happy endings. Tell us what you are in the mood for and how much time you have, and we will match you with stories to read.</p>
+
+  <label for="trope">I am in the mood for</label>
+  <select id="trope">
+    <option value="any">Surprise me</option>
+    <option value="billionaire">Billionaire romance</option>
+    <option value="fake">Fake dating</option>
+    <option value="second">Second chance</option>
+    <option value="enemies">Enemies to lovers</option>
+    <option value="forbidden">Forbidden love</option>
+    <option value="singledad">Single dad</option>
+    <option value="christmas">Christmas romance</option>
+    <option value="fantasy">Fantasy and fated mates</option>
+    <option value="reallife">Real-life love stories</option>
+  </select>
+
+  <label for="time">Time I have</label>
+  <select id="time">
+    <option value="any">Any length</option>
+    <option value="medium">About 20 minutes</option>
+    <option value="long">A full evening (about an hour)</option>
+  </select>
+
+  <button id="find" type="button">Find my stories</button>
+
+  <div id="results"></div>
+
+  <h2>New stories every day</h2>
+  <p>Storyteller publishes new clean romance stories daily, each with the twists readers love: misunderstandings, old flames returning, family opposition, secrets revealed, and a hard-won happy ending. Browse the newest stories and the full library on the site.</p>
+  <ul>
+    <li><a href="https://storyteller-usa.blogspot.com/">Storyteller home page</a> - newest stories first</li>
+    <li><a href="https://storyteller-usa.blogspot.com/2026/12/the-teacher-and-single-dad.html">The Teacher and the Single Dad</a> - a grieving father, a kind teacher, a second chance at family</li>
+    <li><a href="https://storyteller-usa.blogspot.com/2026/12/billionaire-christmas-at-frostline-farm.html">Billionaire Christmas at Frostline Farm</a> - a tree seller's secret and a billionaire who stays</li>
+    <li><a href="https://storyteller-usa.blogspot.com/2026/12/snowed-in-with-my-rival-enemies-to.html">Snowed In With My Rival</a> - enemies, one cabin, one storm</li>
+  </ul>
+
+  <footer>
+    All stories are fictional and clean, written for readers who love romance with heart.<br>
+    Read free at <a href="https://storyteller-usa.blogspot.com/">Storyteller USA</a>.
+  </footer>
+</div>
+
+<script>
+const STORIES = [
+  { title: "The Teacher and the Single Dad", tropes: ["singledad", "second"], length: "long",
+    blurb: "A widowed father who stopped believing in love, and the teacher who quietly becomes part of his family's life.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-teacher-and-single-dad.html" },
+  { title: "The Detective's Christmas Witness", tropes: ["forbidden", "christmas"], length: "long",
+    blurb: "A detective protecting the one witness he should never fall for, with Christmas closing in and danger closer.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-detectives-christmas-witness.html" },
+  { title: "The CEO's Christmas Assistant", tropes: ["forbidden", "christmas"], length: "long",
+    blurb: "The boss who never mixes work and feelings, and the assistant who changes his mind one December at a time.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-ceos-christmas-assistant.html" },
+  { title: "The Photographer's Scottish Castle", tropes: ["second"], length: "long",
+    blurb: "A photographer hired to shoot a Scottish castle, and the man she once left waiting there.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-photographers-scottish-castle.html" },
+  { title: "The Vineyard Inheritance", tropes: ["fake"], length: "long",
+    blurb: "An inherited vineyard, a will with conditions, and a pretend engagement that stops feeling pretend.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-vineyard-inheritance.html" },
+  { title: "Billionaire Christmas at Frostline Farm: The Tree Seller's Secret", tropes: ["billionaire", "christmas"], length: "medium",
+    blurb: "A billionaire comes to buy a Christmas tree farm. The seller has a secret that changes the deal, and everything else.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/billionaire-christmas-at-frostline-farm.html" },
+  { title: "A Fake Dating Christmas Romance in Pine Hollow", tropes: ["fake", "christmas"], length: "medium",
+    blurb: "One fake boyfriend for the holidays, one small town watching, and feelings that refuse to stay fake.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/a-fake-dating-christmas-romance-in-pine.html" },
+  { title: "Second Chance at the Christmas Tree Farm", tropes: ["second", "christmas"], length: "medium",
+    blurb: "She left the farm and the man. Christmas brings her back to both.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/second-chance-at-christmas-tree-farm.html" },
+  { title: "The Mapmaker and Her Fated Mate", tropes: ["fantasy"], length: "medium",
+    blurb: "A mapmaker who charts every road except the one that leads to the mate fate chose for her.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-mapmaker-and-her-fated-mate.html" },
+  { title: "Snowed In With My Rival: An Enemies to Lovers Romance Story", tropes: ["enemies"], length: "medium",
+    blurb: "Rivals at work, trapped by a storm in one cabin, with nowhere to hide from the truth.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/snowed-in-with-my-rival-enemies-to.html" },
+  { title: "The Billionaire's Reluctant Architect", tropes: ["billionaire"], length: "long",
+    blurb: "He builds empires. She designs buildings and wants nothing to do with him, until the project forces them together.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-billionaires-reluctant-architect.html" },
+  { title: "The Rancher's Fake Fiancée", tropes: ["fake"], length: "long",
+    blurb: "A rancher needs a fiancée to save his land. She needs a fresh start. The arrangement works, until it becomes real.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-ranchers-fake-fiancee.html" },
+  { title: "The Vet and the Grumpy Sheriff", tropes: ["enemies", "second"], length: "long",
+    blurb: "A small-town vet, a sheriff who growls at everyone, and a stray dog that keeps bringing them together.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-vet-and-grumpy-sheriff.html" },
+  { title: "The Chef Who Hated the Critic", tropes: ["enemies"], length: "long",
+    blurb: "The critic who nearly closed his restaurant walks back in, and this time he is cooking to win her over.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-chef-who-hated-critic.html" },
+  { title: "The Fae Prince's Human Healer", tropes: ["fantasy", "forbidden"], length: "long",
+    blurb: "A human healer summoned to a fae court, and a prince forbidden to love her.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-fae-princes-human-healer.html" },
+  { title: "The Dragon's Last Bargain", tropes: ["fantasy"], length: "long",
+    blurb: "A dragon who has bargained for centuries meets the one woman who will not bargain at all.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/the-dragons-last-bargain.html" },
+  { title: "Queen Elizabeth II and Prince Philip", tropes: ["reallife"], length: "medium",
+    blurb: "The real love story of a queen and the prince who stood beside her for over seventy years.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/queen-elizabeth-ii-and-prince-philip.html" },
+  { title: "Paul Newman and Joanne Woodward", tropes: ["reallife"], length: "medium",
+    blurb: "Hollywood's most enduring marriage: fifty years of love, loyalty and laughter.",
+    url: "https://storyteller-usa.blogspot.com/2026/12/paul-newman-and-joanne-woodward-love.html" }
+];
+
+const TROPE_NAMES = {
+  billionaire: "Billionaire romance", fake: "Fake dating", second: "Second chance",
+  enemies: "Enemies to lovers", forbidden: "Forbidden love", singledad: "Single dad",
+  christmas: "Christmas romance", fantasy: "Fantasy and fated mates", reallife: "Real-life love story"
+};
+
+function findStories() {
+  const trope = document.getElementById("trope").value;
+  const time = document.getElementById("time").value;
+  let matches = STORIES.filter(s =>
+    (trope === "any" || s.tropes.includes(trope)) &&
+    (time === "any" || s.length === time)
+  );
+  if (matches.length === 0) {
+    matches = STORIES.filter(s => trope === "any" || s.tropes.includes(trope));
+  }
+  // Shuffle lightly so repeat clicks vary, then show up to 3.
+  matches = matches.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+  const box = document.getElementById("results");
+  box.innerHTML = "";
+  matches.forEach(s => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const meta = s.tropes.map(t => TROPE_NAMES[t]).join(" · ") + " · " +
+      (s.length === "medium" ? "About 20 minutes" : "About an hour");
+    card.innerHTML =
+      '<div class="card-head">Library card</div>' +
+      '<div class="card-title"></div>' +
+      '<div class="card-meta"></div>' +
+      '<div class="card-blurb"></div>' +
+      '<a class="card-link" target="_blank" rel="noopener">Read this story free</a>' +
+      '<div class="stamp">Happy reading</div>';
+    card.querySelector(".card-title").textContent = s.title;
+    card.querySelector(".card-meta").textContent = meta;
+    card.querySelector(".card-blurb").textContent = s.blurb;
+    card.querySelector(".card-link").href = s.url;
+    box.appendChild(card);
+  });
+}
+
+document.getElementById("find").addEventListener("click", findStories);
+</script>
+</body>
+</html>
